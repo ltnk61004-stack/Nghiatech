@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="heading"><div><div class="eyebrow">KHU VỰC NHÂN VIÊN</div><h1>Chấm công</h1><p class="muted">{{today.strftime('%d/%m/%Y')}} · Ca làm 08:00–17:00</p></div><span class="pill">Đang hoạt động</span></div>
+<div class="timegrid"><div class="timecard"><small>GIỜ VÀO</small><strong>{{record.check_in.strftime('%H:%M') if record and record.check_in else '--:--'}}</strong></div><div class="timecard"><small>GIỜ RA</small><strong>{{record.check_out.strftime('%H:%M') if record and record.check_out else '--:--'}}</strong></div></div>
+<section class="card attendance"><div class="camera-wrap"><video id="camera" autoplay muted playsinline></video><div id="camera-placeholder" class="camera-placeholder"><div class="face-icon">◎</div><b>Nhận diện khuôn mặt</b><span>Đưa khuôn mặt vào giữa khung hình</span></div></div>
+<div class="camera-actions"><button class="secondary" id="start-camera">Mở camera</button><button class="secondary" id="register-face">Đăng ký khuôn mặt</button></div>
+<button class="primary full big" id="attendance-btn" {% if record and record.check_out %}disabled{% endif %}>{{'Chấm công ra' if record and record.check_in else 'Chấm công vào'}}</button><p id="face-status" class="hint center">Cần đăng ký khuôn mặt trước lần chấm công đầu tiên.</p></section>
+<div class="card info"><b>Thông tin ca làm</b><div class="info-row"><span>Giờ bắt đầu</span><b>08:00</b></div><div class="info-row"><span>Giờ kết thúc</span><b>17:00</b></div><div class="info-row"><span>Trạng thái hôm nay</span><b>{{record.status if record else 'Chưa chấm công'}}</b></div></div>
+{% endblock %}

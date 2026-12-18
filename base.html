@@ -1,0 +1,7 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NGHIATECH Attendance</title><link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#14243b">
+<link rel="stylesheet" href="/static/style.css"><script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script><script defer src="/static/app.js"></script></head>
+<body><header class="top"><a class="brand" href="/dashboard">NGHIATECH</a><div class="topright">{% if current_user %}<span>{{current_user.name}}</span><a href="/change-password">Đổi mật khẩu</a><a href="/logout">Đăng xuất</a>{% endif %}</div></header>
+{% if current_user and current_user.role == 'admin' %}<nav class="nav"><a href="/dashboard">Tổng quan</a><a href="/admin/employees">Nhân viên</a><a href="/admin/report">Báo cáo</a><a href="/admin/settings">Cài đặt</a></nav>{% endif %}
+<main class="wrap">{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>NGHIATECH ATTENDANCE · Quản lý chấm công</footer></body></html>
